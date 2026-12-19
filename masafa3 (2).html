@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسافة — خريطة ورقية على المكتب | Eng Amer Karim · AK125</title>
+<meta name="description" content="مسافة: دوس نقطتين على خريطة ورقية، واعرف المسافة الحقيقية على سطح الكرة والاتجاه وفرق التوقيت. Eng Amer Karim · AK125">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="مسافة — خريطة ومسطرة وبوصلة | Eng Amer Karim · AK125">
+<meta property="og:description" content="المسافة على سطح الكرة بين أي نقطتين على الخريطة.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarim114-hab",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --cream:#f4e9d4; --paper:#fbf3e0; --wood:#a97a4c; --wood2:#7d5528;
+    --ink:#2b2620; --muted:#7a6a55; --line:#e0d0b3; --accent:#b8443f; --accent2:#2f6f8f; --gold:#c9a227;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.75}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+  header.top{background:linear-gradient(180deg,#fff9ee,#f0e2c9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mark{width:38px;height:38px;border-radius:10px;background:#2f6f8f;color:#fff8ea;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+  .brand h1{font-size:20px;margin:0}
+  .brand .sub{font-size:12px;color:var(--muted);margin:0}
+  nav.menu{display:flex;flex-wrap:wrap;gap:6px}
+  nav.menu a{font-size:13px;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+  nav.menu a:hover{background:#2f6f8f;color:#fff;text-decoration:none}
+  .snd{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+  section{padding:26px 0 8px}
+  h2{font-size:19px;margin:0 0 4px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 1px 0 #ece0c8}
+  canvas#msScene{width:100%;display:block;border-radius:12px;background:#efe3c9;cursor:crosshair}
+  .hint{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#f7eeda;border:1px solid var(--line);border-radius:12px;padding:10px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .stat .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+  .stat .u{font-size:11.5px;color:var(--muted)}
+  .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btn{font:inherit;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600;background:var(--accent);color:#fff8f0}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+  th{background:#f3e8d2;font-size:12.5px}
+  td.num{font-variant-numeric:tabular-nums}
+  #msLog{list-style:none;margin:0;padding:0;max-height:210px;overflow:auto}
+  #msLog li{font-size:13.5px;padding:7px 4px;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+  #msLog li span.t{color:#9a8a72;min-width:58px;font-variant-numeric:tabular-nums}
+  .empty{font-size:13.5px;color:var(--muted);padding:10px 4px}
+  footer.bot{border-top:1px solid var(--line);margin-top:26px;padding:18px 0 26px;background:#f0e2c9}
+  footer.bot .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+  .ak{font-weight:700;color:var(--ink)}
+  .links{display:flex;gap:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">م</div>
+      <div>
+        <h1>مسافة</h1>
+        <p class="sub">Eng Amer Karim · AK125</p>
+      </div>
+    </div>
+    <nav class="menu" aria-label="أقسام الموقع">
+      <a href="#msView">الخريطة</a>
+      <a href="#msCalc">الحساب</a>
+      <a href="#msTable">القياسات</a>
+      <a href="#msLogWrap">السجل</a>
+    </nav>
+    <button class="snd" id="msSnd" aria-pressed="true">الصوت: شغّال</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="msView">
+    <h2>خريطة على المكتب</h2>
+    <p class="lead">دوس على الخريطة تحدد نقطتين — نقطة أ ونقطة ب. الخريطة ورقية على ترابيزة خشب، جنبها مسطرة وبوصلة.</p>
+    <div class="card">
+      <canvas id="msScene" width="900" height="460" aria-label="خريطة ورقية على مكتب"></canvas>
+      <p class="hint">المسافة بتتحسب على سطح الكرة (هافرساين) مش على الورق — عشان كده خطوط الطول بتقرّب عند القطبين.</p>
+    </div>
+  </section>
+
+  <section id="msCalc">
+    <h2>الحساب</h2>
+    <p class="lead">الأرقام بتتحدّث مع كل دوسة. تقدر تجرّب أمثلة جاهزة.</p>
+    <div class="card">
+      <div class="rowbtns" style="margin-top:0">
+        <button class="btn ghost" id="msCairoAlex">القاهرة ↔ الإسكندرية</button>
+        <button class="btn ghost" id="msCairoDubai">القاهرة ↔ دبي</button>
+        <button class="btn ghost" id="msClear">امسح</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="k">نقطة أ</div><div class="v" id="msA">—</div><div class="u">خط عرض / طول</div></div>
+        <div class="stat"><div class="k">نقطة ب</div><div class="v" id="msB">—</div><div class="u">خط عرض / طول</div></div>
+        <div class="stat"><div class="k">المسافة على سطح الكرة</div><div class="v" id="msDist">—</div><div class="u">كيلومتر</div></div>
+        <div class="stat"><div class="k">الاتجاه من أ لـ ب</div><div class="v" id="msBear">—</div><div class="u">درجة من الشمال</div></div>
+        <div class="stat"><div class="k">فرق التوقيت</div><div class="v" id="msTz">—</div><div class="u">ساعة (تقريبي)</div></div>
+        <div class="stat"><div class="k">زمن طيران تقديري</div><div class="v" id="msFlight">—</div><div class="u">على 850 كم/س</div></div>
+        <div class="stat"><div class="k">الجهة</div><div class="v" id="msDir">—</div><div class="u">شمال/جنوب/شرق/غرب</div></div>
+        <div class="stat"><div class="k">عدد القياسات</div><div class="v" id="msCount">0</div><div class="u">من أول ما فتحت</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="msTable">
+    <h2>القياسات</h2>
+    <p class="lead">آخر 6 قياسات — النقطتين والمسافة.</p>
+    <div class="card" style="overflow:auto">
+      <table>
+        <thead><tr><th>الوقت</th><th>أ</th><th>ب</th><th>المسافة</th></tr></thead>
+        <tbody id="msTableBody"></tbody>
+      </table>
+      <div class="empty" id="msTableEmpty">لسه مفيش قياس. دوس نقطتين على الخريطة.</div>
+    </div>
+  </section>
+
+  <section id="msLogWrap">
+    <h2>السجل</h2>
+    <p class="lead">كل حركة بتتسجل بوقتها.</p>
+    <div class="card">
+      <ul id="msLog"></ul>
+      <div class="empty" id="msLogEmpty">لسه مفيش حركة.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bot">
+  <div class="wrap">
+    <div><span class="ak">Eng Amer Karim · AK125</span></div>
+    <div class="links">
+      <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">eng-amer-karim.vercel.app</a>
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var R = 6371; // نصف قطر الأرض بالكيلومتر
+  var state = { a: null, b: null, count: 0, history: [], log: [], sound: true };
+
+  function $(id){ return document.getElementById(id); }
+  function pad2(n){ return (n<10?"0":"")+n; }
+  function clock(){ var d=new Date(); return pad2(d.getHours())+":"+pad2(d.getMinutes())+":"+pad2(d.getSeconds()); }
+  function d2r(d){ return d*Math.PI/180; }
+  function r2d(r){ return r*180/Math.PI; }
+
+  function haversine(p1, p2){
+    var dLat = d2r(p2.lat - p1.lat), dLon = d2r(p2.lon - p1.lon);
+    var a = Math.sin(dLat/2)*Math.sin(dLat/2) +
+            Math.cos(d2r(p1.lat))*Math.cos(d2r(p2.lat))*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return 2*R*Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  }
+  function bearing(p1, p2){
+    var y = Math.sin(d2r(p2.lon - p1.lon))*Math.cos(d2r(p2.lat));
+    var x = Math.cos(d2r(p1.lat))*Math.sin(d2r(p2.lat)) -
+            Math.sin(d2r(p1.lat))*Math.cos(d2r(p2.lat))*Math.cos(d2r(p2.lon - p1.lon));
+    return (r2d(Math.atan2(y, x)) + 360) % 360;
+  }
+  function compassName(deg){
+    var names = ["شمال","شمال شرق","شرق","جنوب شرق","جنوب","جنوب غرب","غرب","شمال غرب"];
+    return names[Math.round(deg/45) % 8];
+  }
+  function fmtCoord(p){
+    if(!p) return "—";
+    return p.lat.toFixed(2) + "° / " + p.lon.toFixed(2) + "°";
+  }
+
+  /* ---------- الصوت ---------- */
+  var actx = null;
+  function audio(){
+    if(actx) return actx;
+    try{ var AC = window.AudioContext || window.webkitAudioContext; if(AC) actx = new AC(); }catch(e){ actx = null; }
+    return actx;
+  }
+  function tone(f, dur, type, g0){
+    if(!state.sound) return;
+    var ac = audio(); if(!ac) return;
+    try{
+      if(ac.state === "suspended") ac.resume();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || "sine"; o.frequency.value = f;
+      var t0 = ac.currentTime;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(g0||0.05, t0+0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t0); o.stop(t0+dur+0.02);
+    }catch(e){}
+  }
+
+  /* ---------- السجل ---------- */
+  function addLog(text){
+    state.log.unshift({ t: clock(), text: text });
+    if(state.log.length > 60) state.log.length = 60;
+    var ul = $("msLog");
+    ul.innerHTML = "";
+    state.log.forEach(function(e){
+      var li = document.createElement("li");
+      var s = document.createElement("span"); s.className = "t"; s.textContent = e.t;
+      var d = document.createElement("span"); d.textContent = e.text;
+      li.appendChild(s); li.appendChild(d); ul.appendChild(li);
+    });
+    $("msLogEmpty").style.display = state.log.length ? "none" : "block";
+  }
+
+  /* ---------- المشهد ---------- */
+  var cv = $("msScene");
+  var ctx = cv.getContext("2d");
+  var W = 900, H = 460, DPR = 1;
+
+  var LAND = [
+    [[-17,15],[-6,32],[10,37],[25,32],[35,31],[43,12],[51,12],[40,-2],[40,-15],[33,-26],[20,-35],[12,-18],[9,-1],[0,5],[-8,5],[-17,15]],  // أفريقيا
+    [[-10,36],[0,45],[20,45],[30,60],[10,60],[-5,50]],                                              // أوروبا
+    [[26,40],[45,45],[70,48],[100,50],[125,45],[142,40],[135,25],[120,20],[105,10],[95,5],[80,8],[70,22],[60,25],[50,30],[42,15],[35,25],[26,40]],  // آسيا
+    [[-170,65],[-140,70],[-100,70],[-60,50],[-70,25],[-100,20],[-120,30],[-140,55]],                // أمريكا الشمالية
+    [[-80,10],[-60,5],[-45,-10],[-55,-35],[-70,-50],[-75,-20]],                                     // أمريكا الجنوبية
+    [[115,-20],[150,-20],[150,-38],[120,-35]]                                                        // أستراليا
+  ];
+
+  function fit(){
+    var rect = cv.getBoundingClientRect();
+    var cssW = Math.max(280, Math.round(rect.width || 900));
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = cssW; H = Math.round(cssW*0.511);
+    cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+    cv.style.height = H + "px";
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.direction = "ltr";
+  }
+  function mapRect(){
+    var mw = W*0.80, mh = mw*0.5;
+    return { x: (W-mw)/2, y: H*0.13, w: mw, h: mh };
+  }
+  function lonToX(lon, mr){ return mr.x + (lon+180)/360*mr.w; }
+  function latToY(lat, mr){ return mr.y + (90-lat)/180*mr.h; }
+  function xToLon(x, mr){ return (x-mr.x)/mr.w*360 - 180; }
+  function yToLat(y, mr){ return 90 - (y-mr.y)/mr.h*180; }
+
+  function draw(t){
+    var time = t/1000;
+    // ترابيزة
+    var bg = ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,"#c09262"); bg.addColorStop(0.6,"#a97a4c"); bg.addColorStop(1,"#7d5528");
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle = "rgba(90,60,30,0.15)"; ctx.lineWidth = 1;
+    for(var y=H*0.05; y<H; y+=H*0.07){
+      ctx.beginPath();
+      for(var x=0;x<=W;x+=W/24){
+        var yy = y + Math.sin((x/W)*3.1 + y*0.04)*H*0.005;
+        if(x===0) ctx.moveTo(x,yy); else ctx.lineTo(x,yy);
+      }
+      ctx.stroke();
+    }
+    // ضوء من فوق
+    var lg = ctx.createRadialGradient(W*0.30,-H*0.2,10,W*0.30,-H*0.2,W*1.1);
+    lg.addColorStop(0,"rgba(255,244,214,0.45)"); lg.addColorStop(1,"rgba(255,244,214,0)");
+    ctx.fillStyle = lg; ctx.fillRect(0,0,W,H);
+
+    var mr = mapRect();
+    // ظل الورقة
+    ctx.fillStyle = "rgba(70,45,20,0.28)";
+    ctx.beginPath();
+    ctx.moveTo(mr.x+8, mr.y+10); ctx.lineTo(mr.x+mr.w+8, mr.y+10);
+    ctx.lineTo(mr.x+mr.w+8, mr.y+mr.h+10); ctx.lineTo(mr.x+8, mr.y+mr.h+10);
+    ctx.closePath(); ctx.fill();
+    // ورق الخريطة
+    var pg = ctx.createLinearGradient(mr.x, mr.y, mr.x+mr.w, mr.y+mr.h);
+    pg.addColorStop(0,"#fdf6e3"); pg.addColorStop(1,"#efe0bf");
+    ctx.fillStyle = pg;
+    ctx.fillRect(mr.x, mr.y, mr.w, mr.h);
+    ctx.strokeStyle = "rgba(150,120,80,0.6)"; ctx.lineWidth = 1.2;
+    ctx.strokeRect(mr.x+0.5, mr.y+0.5, mr.w-1, mr.h-1);
+
+    // مسطحات اليابسة
+    ctx.fillStyle = "rgba(160,180,140,0.55)";
+    LAND.forEach(function(poly){
+      ctx.beginPath();
+      poly.forEach(function(pt, i){
+        var px = lonToX(pt[0], mr), py = latToY(pt[1], mr);
+        if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+      });
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(110,130,100,0.5)"; ctx.lineWidth = 1; ctx.stroke();
+    });
+    // القارة القطبية
+    ctx.fillStyle = "rgba(200,215,225,0.5)";
+    ctx.fillRect(mr.x, latToY(-68, mr), mr.w, mr.y+mr.h-latToY(-68, mr));
+
+    // شبكة خطوط الطول والعرض
+    ctx.strokeStyle = "rgba(120,140,160,0.28)"; ctx.lineWidth = 1;
+    for(var lon=-150; lon<=150; lon+=30){
+      var gx = lonToX(lon, mr);
+      ctx.beginPath(); ctx.moveTo(gx, mr.y); ctx.lineTo(gx, mr.y+mr.h); ctx.stroke();
+    }
+    for(var lat=-60; lat<=60; lat+=30){
+      var gy = latToY(lat, mr);
+      ctx.beginPath(); ctx.moveTo(mr.x, gy); ctx.lineTo(mr.x+mr.w, gy); ctx.stroke();
+    }
+    // خط الاستواء
+    ctx.strokeStyle = "rgba(184,68,63,0.45)"; ctx.lineWidth = 1.4;
+    var eq = latToY(0, mr);
+    ctx.beginPath(); ctx.moveTo(mr.x, eq); ctx.lineTo(mr.x+mr.w, eq); ctx.stroke();
+    // خط جرينتش
+    ctx.strokeStyle = "rgba(47,111,143,0.45)";
+    var gm = lonToX(0, mr);
+    ctx.beginPath(); ctx.moveTo(gm, mr.y); ctx.lineTo(gm, mr.y+mr.h); ctx.stroke();
+
+    // أرقام الإحداثيات
+    ctx.fillStyle = "rgba(80,65,45,0.75)";
+    ctx.font = Math.round(H*0.024) + "px Tahoma, Arial";
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillText("180°", mr.x + 4, mr.y + mr.h + 4);
+    ctx.fillText("0°", gm, mr.y + mr.h + 4);
+    ctx.fillText("180°", mr.x + mr.w - 4, mr.y + mr.h + 4);
+    ctx.textAlign = "left";
+    ctx.fillText("90°N", mr.x - W*0.045, mr.y - 2);
+    ctx.fillText("0°", mr.x - W*0.028, eq - H*0.012);
+    ctx.fillText("90°S", mr.x - W*0.045, mr.y + mr.h - H*0.022);
+
+    // الخط بين النقطتين
+    if(state.a && state.b){
+      var ax = lonToX(state.a.lon, mr), ay = latToY(state.a.lat, mr);
+      var bx = lonToX(state.b.lon, mr), by = latToY(state.b.lat, mr);
+      ctx.strokeStyle = "rgba(184,68,63,0.85)";
+      ctx.lineWidth = Math.max(1.6, W*0.0025);
+      ctx.setLineDash([6,5]);
+      ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.stroke();
+      ctx.setLineDash([]);
+      var dist = haversine(state.a, state.b);
+      var mxp = (ax+bx)/2, myp = (ay+by)/2;
+      var label = Math.round(dist) + " كم";
+      ctx.font = "700 " + Math.round(H*0.028) + "px Tahoma, Arial";
+      var tw = ctx.measureText(label).width;
+      var labY = myp - H*0.085;
+      ctx.fillStyle = "rgba(253,246,227,0.95)";
+      ctx.fillRect(mxp - tw/2 - 7, labY - H*0.028, tw + 14, H*0.048);
+      ctx.strokeStyle = "rgba(184,68,63,0.65)"; ctx.lineWidth = 1;
+      ctx.strokeRect(mxp - tw/2 - 7, labY - H*0.028, tw + 14, H*0.048);
+      ctx.fillStyle = "#2b2620";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(label, mxp, labY - H*0.003);
+      ctx.strokeStyle = "rgba(184,68,63,0.45)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(mxp, labY + H*0.020); ctx.lineTo(mxp, myp - H*0.008); ctx.stroke();
+    }
+    // علامات النقط
+    function marker(p, tag, colour){
+      if(!p) return;
+      var x = lonToX(p.lon, mr), y = latToY(p.lat, mr);
+      ctx.fillStyle = colour;
+      ctx.beginPath(); ctx.arc(x, y, Math.max(4, W*0.008), 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(x, y, Math.max(4, W*0.008), 0, Math.PI*2); ctx.stroke();
+      ctx.fillStyle = colour;
+      ctx.font = "700 " + Math.round(H*0.030) + "px Tahoma, Arial";
+      ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+      ctx.fillText(tag, x, y - Math.max(6, H*0.014));
+    }
+    marker(state.a, "أ", "#b8443f");
+    marker(state.b, "ب", "#2f6f8f");
+
+    // مسطرة
+    ctx.save();
+    ctx.translate(W*0.09, H*0.80); ctx.rotate(-0.10);
+    ctx.fillStyle = "rgba(240,225,180,0.92)";
+    ctx.fillRect(-W*0.075, -H*0.030, W*0.15, H*0.060);
+    ctx.strokeStyle = "rgba(120,95,55,0.6)"; ctx.lineWidth = 1;
+    ctx.strokeRect(-W*0.075, -H*0.030, W*0.15, H*0.060);
+    for(var tk=0; tk<=10; tk++){
+      var tx = -W*0.070 + tk*W*0.014;
+      ctx.beginPath();
+      ctx.moveTo(tx, -H*0.030);
+      ctx.lineTo(tx, -H*0.030 + (tk%5===0 ? H*0.026 : H*0.016));
+      ctx.stroke();
+    }
+    ctx.restore();
+    // بوصلة
+    var cxp = W*0.90, cyp = H*0.80, cr = H*0.085;
+    ctx.fillStyle = "rgba(250,242,222,0.95)";
+    ctx.beginPath(); ctx.arc(cxp, cyp, cr, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "rgba(120,95,55,0.7)"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(cxp, cyp, cr, 0, Math.PI*2); ctx.stroke();
+    var bear = (state.a && state.b) ? bearing(state.a, state.b) : 0;
+    ctx.save();
+    ctx.translate(cxp, cyp);
+    ctx.rotate(d2r(bear));
+    ctx.fillStyle = "#b8443f";
+    ctx.beginPath(); ctx.moveTo(0, -cr*0.78); ctx.lineTo(cr*0.22, 0); ctx.lineTo(-cr*0.22, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(60,60,60,0.75)";
+    ctx.beginPath(); ctx.moveTo(0, cr*0.78); ctx.lineTo(cr*0.22, 0); ctx.lineTo(-cr*0.22, 0); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = "rgba(60,50,35,0.85)";
+    ctx.font = "700 " + Math.round(H*0.022) + "px Tahoma, Arial";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("ش", cxp, cyp - cr*0.95);
+    ctx.fillText("ج", cxp, cyp + cr*0.95);
+    ctx.fillText("ق", cxp + cr*0.95, cyp);
+    ctx.fillText("غ", cxp - cr*0.95, cyp);
+  }
+
+  function loop(t){
+    try{ draw(t); }catch(e){}
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- الحساب ---------- */
+  function render(){
+    var d = null;
+    if(state.a && state.b){
+      d = haversine(state.a, state.b);
+      var br = bearing(state.a, state.b);
+      var tzd = (state.b.lon - state.a.lon)/15;
+      $("msBear").textContent = Math.round(br) + "°";
+      $("msTz").textContent = (tzd >= 0 ? "+" : "") + tzd.toFixed(1);
+      $("msFlight").textContent = (d/850).toFixed(1) + " س";
+      $("msDir").textContent = compassName(br);
+      $("msDist").textContent = Math.round(d).toLocaleString("en-US");
+    } else {
+      $("msBear").textContent = "—";
+      $("msTz").textContent = "—";
+      $("msFlight").textContent = "—";
+      $("msDir").textContent = "—";
+      $("msDist").textContent = "—";
+    }
+    $("msA").textContent = fmtCoord(state.a);
+    $("msB").textContent = fmtCoord(state.b);
+    $("msCount").textContent = String(state.count);
+  }
+
+  function record(){
+    if(!(state.a && state.b)) return;
+    var d = haversine(state.a, state.b);
+    state.count++;
+    state.history.unshift({
+      t: clock(),
+      a: fmtCoord(state.a),
+      b: fmtCoord(state.b),
+      d: Math.round(d).toLocaleString("en-US") + " كم"
+    });
+    if(state.history.length > 6) state.history.length = 6;
+    var body = $("msTableBody");
+    body.innerHTML = "";
+    state.history.forEach(function(h){
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td class='num'>"+h.t+"</td><td class='num'>"+h.a+"</td><td class='num'>"+h.b+"</td><td class='num'>"+h.d+"</td>";
+      body.appendChild(tr);
+    });
+    $("msTableEmpty").style.display = state.history.length ? "none" : "block";
+    addLog("قياس: " + Math.round(d) + " كم — الاتجاه " + Math.round(bearing(state.a, state.b)) + "° (" + compassName(bearing(state.a, state.b)) + ")");
+    tone(660, 0.10, "sine", 0.05);
+    tone(880, 0.12, "sine", 0.04, 0.09);
+  }
+
+  function setPoints(p1, p2, note){
+    state.a = p1; state.b = p2;
+    if(p2) record();
+    render();
+    if(note) addLog(note);
+  }
+
+  cv.addEventListener("click", function(ev){
+    var rect = cv.getBoundingClientRect();
+    var x = ev.clientX - rect.left, y = ev.clientY - rect.top;
+    var mr = mapRect();
+    if(x < mr.x || x > mr.x+mr.w || y < mr.y || y > mr.y+mr.h){
+      addLog("دوست بره الخريطة — دوس جواها");
+      return;
+    }
+    var pt = { lat: Math.round(yToLat(y, mr)*100)/100, lon: Math.round(xToLon(x, mr)*100)/100 };
+    if(!state.a || (state.a && state.b)){
+      state.a = pt; state.b = null;
+      render();
+      addLog("نقطة أ: " + fmtCoord(pt));
+      tone(520, 0.09, "sine", 0.05);
+    } else {
+      state.b = pt;
+      addLog("نقطة ب: " + fmtCoord(pt));
+      record();
+      render();
+    }
+  });
+
+  $("msClear").addEventListener("click", function(){
+    state.a = null; state.b = null; render();
+    addLog("مسحت النقطتين");
+  });
+  $("msCairoAlex").addEventListener("click", function(){
+    setPoints({lat:30.04, lon:31.24}, {lat:31.20, lon:29.92}, "حطيت القاهرة والإسكندرية");
+  });
+  $("msCairoDubai").addEventListener("click", function(){
+    setPoints({lat:30.04, lon:31.24}, {lat:25.20, lon:55.27}, "حطيت القاهرة ودبي");
+  });
+  $("msSnd").addEventListener("click", function(){
+    state.sound = !state.sound;
+    this.setAttribute("aria-pressed", state.sound ? "true" : "false");
+    this.textContent = state.sound ? "الصوت: شغّال" : "الصوت: مقفول";
+    if(state.sound) tone(600, 0.1, "sine", 0.05);
+    addLog(state.sound ? "شغّلت الصوت" : "قفلت الصوت");
+  });
+  window.addEventListener("resize", function(){ try{ fit(); }catch(e){} });
+  window.addEventListener("error", function(ev){ addLog("خطأ في الصفحة: " + (ev.message || "غير معروف")); });
+
+  fit();
+  render();
+  addLog("فتحت الصفحة — دوس نقطتين على الخريطة");
+  requestAnimationFrame(loop);
+
+  window.__masafa = {
+    state: state,
+    haversine: haversine,
+    bearing: bearing,
+    set: function(a, b){ setPoints(a, b, null); return { dist: a&&b ? haversine(a,b) : null, bearing: a&&b ? bearing(a,b) : null }; },
+    clear: function(){ state.a = null; state.b = null; render(); },
+    info: function(){ return { a: state.a, b: state.b, count: state.count, rows: state.history.length }; },
+    scene: function(){ return { w: W, h: H }; }
+  };
+})();
+</script>
+</body>
+</html>
